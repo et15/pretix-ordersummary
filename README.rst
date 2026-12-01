@@ -3,7 +3,7 @@ Attendee order list
 
 This is a plugin for `pretix`_.
 
-It adds a page **Orders → Orders by attendee** to the event backend. Unlike
+It adds a top-level menu item **Attendees** to the event backend. Unlike
 pretix' own order list, which shows the email address and the invoice name, it
 shows the attendees of each order.
 

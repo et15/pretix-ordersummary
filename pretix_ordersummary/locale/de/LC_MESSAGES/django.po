@@ -34,6 +34,10 @@ msgstr ""
 msgid "Orders by attendee"
 msgstr "Bestellungen nach Teilnehmenden"
 
+#: pretix_ordersummary/apps.py pretix_ordersummary/signals.py
+msgid "Attendees"
+msgstr "Teilnehmende"
+
 #: pretix_ordersummary/forms.py
 msgid "Columns"
 msgstr "Spalten"

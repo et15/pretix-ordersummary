@@ -12,7 +12,7 @@ def _url_kwargs(request):
 
 @receiver(nav_event, dispatch_uid="ordersummary_nav")
 def navbar_entry(sender, request, **kwargs):
-    """Add the order list as a sub-item of the built-in "Orders" menu."""
+    """Add the order list as a top-level "Attendees" item to the event menu."""
     if not request.user.has_event_permission(
         request.organizer, request.event, PERMISSION, request=request
     ):
@@ -20,11 +20,11 @@ def navbar_entry(sender, request, **kwargs):
     url = resolve(request.path_info)
     return [
         {
-            "label": _("Orders by attendee"),
+            "label": _("Attendees"),
             "url": reverse(
                 "plugins:pretix_ordersummary:index", kwargs=_url_kwargs(request)
             ),
-            "parent": reverse("control:event.orders", kwargs=_url_kwargs(request)),
+            "icon": "users",
             "active": url.namespace == "plugins:pretix_ordersummary"
             and url.url_name == "index",
         }

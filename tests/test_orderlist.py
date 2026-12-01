@@ -146,6 +146,17 @@ def test_navigation_entry(admin_client, event):
 
 
 @pytest.mark.django_db
+def test_navigation_entry_is_top_level(admin_client, event):
+    nav = admin_client.get(URL).context["nav_items"]
+    entries = [n for n in nav if n["url"] == URL]
+    assert len(entries) == 1
+    assert str(entries[0]["label"]) == "Attendees"
+    assert entries[0]["active"]
+    orders = next(n for n in nav if n["url"] == "/control/event/demo/kurs/orders/")
+    assert URL not in [c["url"] for c in orders.get("children", [])]
+
+
+@pytest.mark.django_db
 def test_multiple_tickets_no_fallback_and_no_duplicates(
     admin_client, organizer, event, item
 ):

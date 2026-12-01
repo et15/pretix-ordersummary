@@ -36,7 +36,7 @@ class PluginApp(PluginConfig):
         ]
         navigation_links = [
             (
-                (gettext_lazy("Orders"), gettext_lazy("Orders by attendee")),
+                gettext_lazy("Attendees"),
                 "plugins:pretix_ordersummary:index",
                 {},
             ),
