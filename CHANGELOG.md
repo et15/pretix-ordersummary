@@ -1,3 +1,9 @@
+## v0.1.3 (2026-12-02)
+
+### Feat
+
+- show attendee list as top-level menu item "Attendees"
+
 ## v0.1.2 (2026-11-24)
 
 ### Fix
